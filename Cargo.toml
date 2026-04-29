@@ -1,0 +1,65 @@
+[package]
+name = "polymarket-bot"
+version = "0.1.0"
+edition = "2021"
+
+[[bin]]
+name = "bot"
+path = "src/main.rs"
+
+[[bin]]
+name = "sniper6_auto"
+path = "src/bin/sniper6_auto.rs"
+
+[dependencies]
+# Async runtime
+tokio = { version = "1", features = ["full"] }
+
+# HTTP client
+reqwest = { version = "0.12", features = ["json", "native-tls"] }
+tokio-tungstenite = { version = "0.24", features = ["native-tls"] }
+futures-util = "0.3"
+
+# Serialization
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+# Decimal precision for prices
+rust_decimal = { version = "1", features = ["serde-with-str"] }
+rust_decimal_macros = "1"
+
+# Ethereum / EIP-712
+alloy = { version = "0.8", features = [
+    "full",
+] }
+
+# HMAC-SHA256 for Level 2 auth
+hmac = "0.12"
+sha2 = "0.10"
+hex = "0.4"
+
+# Environment variables
+dotenvy = "0.15"
+
+
+# Time
+chrono = { version = "0.4", features = ["serde"] }
+chrono-tz = "0.10"
+
+# Logging
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "fmt"] }
+
+# Error handling
+anyhow = "1"
+thiserror = "1"
+
+# Misc
+base64 = "0.22"
+rand = "0.8"
+enable-ansi-support = "0.2"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1

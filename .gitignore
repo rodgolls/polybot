@@ -1,0 +1,23 @@
+/target/
+/target2/
+
+# Rust / build artifacts
+**/*.rlib
+**/*.rmeta
+**/*.d
+
+# Secrets
+.env
+.env.*
+
+# Runtime logs / local analysis artifacts
+*.log
+*.jsonl
+analysis_output.txt
+session_analysis.txt
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
